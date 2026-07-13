@@ -1,17 +1,24 @@
 import { useEffect, useRef } from "react";
-import { useCounterStore } from "./CounterStore";
 import useSWR from "swr";
+import { useStore } from "zustand";
+import type { CounterStoreType } from "./CounterStore";
 
 async function fetchData(index: number): Promise<string> {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(`Data for index ${index}`);
-    }, 500);
+    }, 0);
   });
 }
 
-export function CounterCard({ index }: { index: number }) {
-  const increment = useCounterStore((s) => s.increment);
+type Props = {
+  index: number;
+  store: CounterStoreType;
+};
+
+export function CounterCard({ index, store }: Props) {
+  // const increment = useCounterStore((s) => s.increment);
+  const increment = useStore(store, (s) => s.increment);
   const initialized = useRef(false);
 
   const { data } = useSWR(`counter-data-${index}`, () => fetchData(index), {

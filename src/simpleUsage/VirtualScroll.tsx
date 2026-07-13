@@ -1,9 +1,15 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Suspense, useRef } from "react";
-import { CounterCard } from "./CounterCard";
+import { CounterCard } from "../Counter/CounterCard";
+import type { CounterStoreType } from "../Counter/CounterStore";
 
-export function VirtualScroll() {
+type Props = {
+  store: CounterStoreType;
+};
+
+export function VirtualScroll(props: Props) {
   const parentRef = useRef<HTMLDivElement>(null);
+  const { store } = props;
 
   // eslint-disable-next-line react-hooks/incompatible-library
   const virtualizer = useVirtualizer({
@@ -37,7 +43,7 @@ export function VirtualScroll() {
                 width: "100%",
               }}
             >
-              <CounterCard index={item.index} />
+              <CounterCard store={store} index={item.index} />
             </div>
           </Suspense>
         ))}

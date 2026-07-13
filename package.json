@@ -10,10 +10,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@biomejs/biome": "^2.5.1",
+    "@tailwindcss/vite": "^4.3.1",
     "@tanstack/react-virtual": "^3.14.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
+    "react-router": "^8.0.1",
     "swr": "^2.4.1",
+    "tailwindcss": "^4.3.1",
     "zustand": "^5.0.14"
   },
   "devDependencies": {
